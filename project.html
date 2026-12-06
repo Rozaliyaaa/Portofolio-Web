@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Project case study by Reyhan Rahmadani — role, overview, and official game imagery.">
+  <meta name="theme-color" content="#080D17">
+  <title>Project — Reyhan Rahmadani</title>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/theme-init.js?v=60"></script>
+  <link rel="stylesheet" href="css/site.css?v=61">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header__inner">
+      <a class="brand" href="index.html" aria-label="Reyhan — home">Reyhan<span class="brand__dot">.</span></a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="menu-toggle__box" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <div class="mobile-menu__panel">
+      <nav aria-label="Mobile">
+        <ul>
+          <li><a class="nav-link" href="index.html"><span class="mobile-menu__label">Home</span></a></li>
+          <li><a class="nav-link" href="projects.html" aria-current="page"><span class="mobile-menu__label">Projects</span></a></li>
+          <li><a class="nav-link" href="about.html"><span class="mobile-menu__label">About</span></a></li>
+          <li><a class="nav-link" href="contact.html"><span class="mobile-menu__label">Contact</span></a></li>
+        </ul>
+      </nav>
+      <a class="mobile-menu__mail" href="mailto:reyhanram5290@gmail.com">reyhanram5290@gmail.com</a>
+    </div>
+  </div>
+
+  <div class="route-content">
+  <main class="page detail-page" id="main" tabindex="-1">
+    <div class="container detail-fallback" data-project-fallback>
+      <p class="eyebrow">Project case study</p>
+      <h1 class="detail-fallback__title">Choose a project<span class="gold">.</span></h1>
+      <p class="detail-fallback__intro">
+        The case-study details load with JavaScript. You can open any of the four
+        games directly on itch.io instead.
+      </p>
+      <ul class="detail-fallback__list">
+        <li><a href="https://corneliuz.itch.io/we-got-this-bro" target="_blank" rel="noopener noreferrer">We Got This Bro! <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a></li>
+        <li><a href="https://nixonnn.itch.io/tide-haul" target="_blank" rel="noopener noreferrer">Tide Haul <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a></li>
+        <li><a href="https://nixonnn.itch.io/ngotok3d" target="_blank" rel="noopener noreferrer">Ngotok 3D <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a></li>
+        <li><a href="https://nixonnn.itch.io/trackbound" target="_blank" rel="noopener noreferrer">Trackbound <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a></li>
+      </ul>
+      <a class="btn btn--gold" href="projects.html">Back to projects <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div data-project-detail hidden></div>
+  </main>
+
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/projects-data.js?v=52" defer></script>
+  <script src="js/project-detail.js?v=52" defer></script>
+  <script src="js/particles.js?v=31" defer></script>
+  <script src="js/loading-state.js" defer></script>
+  <script src="js/asset-viewer.js?v=58" defer></script>
+  <script src="js/pixel-reveal.js?v=1" defer></script>
+  <script src="js/site.js?v=64" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/portfolio-motion.js?v=63" defer></script>
+</body>
+</html>
