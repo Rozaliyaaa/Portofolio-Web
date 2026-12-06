@@ -33,13 +33,13 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "we-got-this-bro",
     number: "01",
-    title: "We Got This Bro",
+    title: "We Got This Bro!",
     role: "3D Artist",
     url: "https://corneliuz.itch.io/we-got-this-bro",
     hero: {
       src: "assets/images/games/we-got-this-bro/hero.webp",
       original: "assets/images/games/we-got-this-bro/hero.png?v=ac445cca6c",
-      alt: "We Got This Bro logo on orange between an upside-down builder and an armored character.",
+      alt: "We Got This Bro! logo on orange between an upside-down builder and an armored character.",
       width: 772,
       height: 500,
       caption: "Official cover artwork."
@@ -200,7 +200,8 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "trail-bound",
+    id: "track-bound",
+    assetFolder: "trail-bound",
     number: "04",
     title: "Trackbound",
     award: "Top 40 Finalist · GIMERSIA INSPIRE 2026 by EKRAF",
@@ -209,13 +210,13 @@ window.PORTFOLIO_PROJECTS = [
     hero: {
       src: "assets/images/games/trail-bound/portfolio-cover.webp",
       original: "assets/images/games/trail-bound/portfolio-cover.png",
-      alt: "Track Bound title on cream paper with toy railway tracks and a ticket.",
+      alt: "Trackbound title on cream paper with toy railway tracks and a ticket.",
       width: 1920,
       height: 1080,
       caption: "Official cover artwork."
     },
     overview:
-      "Track Bound is a 3D train track-building puzzle game set inside a warm, nostalgic childhood bedroom diorama, where players arrange a limited number of straight and curved tracks to connect the starting point to the Central Station before time runs out and the kid returns to their room. Along the way home, players must design an efficient route to stop at the Wood Storage and Citizen Station to pick up cargo and passengers, while collecting stars along the tracks to achieve a perfect score.",
+      "Trackbound is a 3D train track-building puzzle game set inside a warm, nostalgic childhood bedroom diorama, where players arrange a limited number of straight and curved tracks to connect the starting point to the Central Station before time runs out and the kid returns to their room. Along the way home, players must design an efficient route to stop at the Wood Storage and Citizen Station to pick up cargo and passengers, while collecting stars along the tracks to achieve a perfect score.",
     facts: [
       { label: "Status", value: "Vertical Slice" },
       { label: "Genre", value: "Puzzle" },
@@ -228,7 +229,7 @@ window.PORTFOLIO_PROJECTS = [
         src: "assets/projects/trail-bound/contributions/UI/CreatingUIMainMenu.webp",
         original: "assets/projects/trail-bound/contributions/UI/CreatingUIMainMenu.png",
         alt: "Trackbound main menu interface design.",
-        caption: "UI Main menu",
+        caption: "Main Menu UI",
         width: 1918,
         height: 956
       },
@@ -236,7 +237,7 @@ window.PORTFOLIO_PROJECTS = [
         src: "assets/projects/trail-bound/contributions/UI/UILevelSelection.webp",
         original: "assets/projects/trail-bound/contributions/UI/UILevelSelection.png",
         alt: "Trackbound level selection interface design.",
-        caption: "UI Level selection",
+        caption: "Level Selection UI",
         width: 1918,
         height: 955
       },
@@ -244,7 +245,7 @@ window.PORTFOLIO_PROJECTS = [
         src: "assets/projects/trail-bound/contributions/UI/UIPause.webp",
         original: "assets/projects/trail-bound/contributions/UI/UIPause.png",
         alt: "Trackbound pause menu interface design.",
-        caption: "UI Pause menu",
+        caption: "Pause Menu UI",
         width: 1919,
         height: 960
       },
@@ -252,7 +253,7 @@ window.PORTFOLIO_PROJECTS = [
         src: "assets/projects/trail-bound/contributions/UI/UISetting.webp",
         original: "assets/projects/trail-bound/contributions/UI/UISetting.png",
         alt: "Trackbound settings interface design.",
-        caption: "UI Settings",
+        caption: "Settings UI",
         width: 1903,
         height: 951
       },
@@ -260,7 +261,7 @@ window.PORTFOLIO_PROJECTS = [
         src: "assets/projects/trail-bound/contributions/UI/UIMissionComplt.webp",
         original: "assets/projects/trail-bound/contributions/UI/UIMissionComplt.png",
         alt: "Trackbound mission complete interface design.",
-        caption: "UIMission complete",
+        caption: "Mission Complete UI",
         width: 1900,
         height: 955
       }
@@ -268,7 +269,7 @@ window.PORTFOLIO_PROJECTS = [
     gallery: [
       {
         src: "assets/images/games/trail-bound/gallery-01.jpg",
-        alt: "Track Bound main menu with Continue, New Game, Setting, and Quit options over a toy-room background.",
+        alt: "Trackbound main menu with Continue, New Game, Setting, and Quit options over a toy-room background.",
         width: 1400,
         height: 783,
         caption: "The main menu.",
@@ -276,7 +277,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         src: "assets/images/games/trail-bound/gallery-02.jpg",
-        alt: "Track Bound gameplay: the bedroom floor covered with toy blocks, station signs, and track pieces.",
+        alt: "Trackbound gameplay: the bedroom floor covered with toy blocks, station signs, and track pieces.",
         width: 1400,
         height: 782,
         caption: "The bedroom floor covered with toy blocks and track pieces.",
@@ -284,7 +285,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         src: "assets/images/games/trail-bound/gallery-03.jpg",
-        alt: "Track Bound gameplay: station signs, a large letter A block, and toy blocks in the bedroom diorama.",
+        alt: "Trackbound gameplay: station signs, a large letter A block, and toy blocks in the bedroom diorama.",
         width: 1400,
         height: 781,
         caption: "Station signs and toy blocks in the diorama.",
@@ -309,7 +310,7 @@ window.PORTFOLIO_PROJECTS = [
     roleSummary: "Assets and process notes will appear here as I add them.",
     contributions: [],
     assets: [
-      portfolioModel("personal-project", "MagicSwordMarvelRivals", "Magik Sword · Marvel Rivals", "I modeled Magik sword from Marvel Rivals as a fan piece. The broad gold blade narrows to an angled point, with a small red detail where the blade meets the dark hilt."),
+      portfolioModel("personal-project", "MagicSwordMarvelRivals", "Magik Sword · Marvel Rivals", "I modeled Magik's sword from Marvel Rivals as a fan piece. The broad gold blade narrows to an angled point, with a small red detail where the blade meets the dark hilt."),
       portfolioModel("personal-project", "Spike", "Spike Trap", "Five metal spikes form a floor trap. Each cone sits on its own low, circular base, so the row reads as a single hazard from above and as five separate points from the side."),
       portfolioModel("personal-project", "RepoChart", "R.E.P.O. Character Showcase", "My character study from R.E.P.O. features a blue figure looking up from a round display base. I grouped the smaller red and yellow figures at its feet to frame the pose.", "d08c1cfe78f2"),
       portfolioModel("personal-project", "ProjectWizzard", "Wizard Potion Room", "This cutaway scene catches a wizard in the middle of brewing a potion. Shelves of supplies line the back wall, and the open front gives a clear view of the wizard at work."),

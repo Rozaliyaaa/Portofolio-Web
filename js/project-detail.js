@@ -23,8 +23,9 @@
       .replace(/'/g, "&#39;");
   }
 
-  function slugFromSearch() {
-    return new URLSearchParams(window.location.search).get("p") || "";
+  function slugFromSearch(search) {
+    var slug = new URLSearchParams(search ?? window.location.search).get("p") || "";
+    return slug === "trail-bound" ? "track-bound" : slug;
   }
 
   function setMeta(description) {
@@ -112,32 +113,33 @@
     </section>`;
   }
 
-  function assetPath(path, directory, projectId, extensions) {
+  function assetPath(path, directory, project, extensions) {
     var folder = directory === "previews" ? "contributions" : directory;
-    var prefixes = ["assets/projects/" + projectId + "/" + folder + "/",
-      "assets/" + directory + "/" + projectId + "/"];
+    var assetFolder = project.assetFolder ?? project.id;
+    var prefixes = ["assets/projects/" + assetFolder + "/" + folder + "/",
+      "assets/" + directory + "/" + assetFolder + "/"];
     return typeof path === "string" && prefixes.some(function (prefix) {
       return path.startsWith(prefix) &&
         new RegExp("^(?:[a-z0-9_-]+/)*[a-z0-9_-]+\\.(" + extensions + ")$", "i").test(path.slice(prefix.length));
     });
   }
 
-  function personalImages(items, directory, projectId) {
+  function personalImages(items, directory, project) {
     return (items || []).filter(function (item) {
-      return assetPath(item.src, directory, projectId, "webp|png|jpe?g");
+      return assetPath(item.src, directory, project, "webp|png|jpe?g");
     });
   }
 
   function projectAssets(project) {
     return (project.assets || []).filter(function (asset) {
       return (asset.projectId ?? project.id) === project.id && asset.id && asset.name &&
-        assetPath(asset.preview, "previews", project.id, "webp|png|jpe?g");
+        assetPath(asset.preview, "previews", project, "webp|png|jpe?g");
     });
   }
 
   function personalGallery(project, listing) {
     var assets = projectAssets(project);
-    var legacyWork = personalImages(project.work, "previews", project.id);
+    var legacyWork = personalImages(project.work, "previews", project);
     var populated = assets.length || legacyWork.length;
 
     var emptyMessage = listing ? "No personal 3D work published yet." :
@@ -150,11 +152,11 @@
           { label: "Triangles", value: asset.triangles },
           { label: "Texture resolution", value: asset.textureResolution }
         ].filter(function (fact) { return fact.value; });
-        var images = personalImages(asset.images, "previews", project.id);
+        var images = personalImages(asset.images, "previews", project);
         var dimensions = asset.width > 0 && asset.height > 0
           ? ` width="${esc(asset.width)}" height="${esc(asset.height)}"` : "";
         var version = asset.revision ? "?v=" + encodeURIComponent(asset.revision) : "";
-        var model = assetPath(asset.model, "models", project.id, "glb|gltf");
+        var model = assetPath(asset.model, "models", project, "glb|gltf");
         return `<li data-personal-item>
           ${model ? `<div class="inline-model" data-model-src="${esc(asset.model + version)}" data-model-name="${esc(asset.name)}"${asset.loadOnDemand ? " data-model-on-demand" : ""}>
             <img src="${esc(asset.preview + version)}" alt="${esc(asset.previewAlt || asset.name)}"${dimensions} loading="lazy" decoding="async">
@@ -211,7 +213,7 @@
     var breakdowns = personalImages((project.breakdowns || []).concat((project.assets || [])
       .filter(function (asset) { return (asset.projectId ?? project.id) === project.id; })
       .flatMap(function (asset) { return (asset.breakdowns || []).concat(asset.wireframes || []); })),
-      "breakdowns", project.id);
+      "breakdowns", project);
 
     var publishedNote = project.publishedTitle
       ? '<div><dt>itch.io title</dt><dd>' + esc(project.publishedTitle) + "</dd></div>"

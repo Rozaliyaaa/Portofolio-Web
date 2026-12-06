@@ -491,7 +491,8 @@
 
   function slugFromUrl(value) {
     try {
-      return new URL(value, window.location.href).searchParams.get("p") || "";
+      var url = new URL(value, window.location.href);
+      return window.PortfolioProjectDetail?.getSlug(url.search) ?? url.searchParams.get("p") ?? "";
     } catch (error) {
       return "";
     }
