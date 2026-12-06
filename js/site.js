@@ -203,20 +203,24 @@
     body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menu.setAttribute("aria-hidden", String(!open));
 
     if (open) {
+      menu.inert = false;
+      menu.setAttribute("aria-hidden", "false");
       lastFocused = document.activeElement;
       var firstLink = menu.querySelector("a[href]");
       if (firstLink) {
-        firstLink.focus();
+        firstLink.focus({ preventScroll: true });
       }
       document.addEventListener("keydown", onMenuKeydown);
     } else {
       document.removeEventListener("keydown", onMenuKeydown);
       if (restoreFocus !== false && lastFocused && lastFocused.focus) {
-        lastFocused.focus();
+        lastFocused.focus({ preventScroll: true });
       }
+      if (menu.contains(document.activeElement)) { document.activeElement.blur(); }
+      menu.inert = true;
+      menu.setAttribute("aria-hidden", "true");
     }
   }
 
@@ -234,7 +238,6 @@
     var focusable = [themeToggle, toggle].concat(
       Array.prototype.slice.call(menu.querySelectorAll("a[href]"))
     );
-    focusable.push(menu.querySelector(".mobile-menu__mail"));
     var first = focusable[0];
     var last = focusable[focusable.length - 1];
 
@@ -392,6 +395,7 @@
   var historyRevision = 0;
   var filePreview = location.protocol === "file:";
   var routeAnimation;
+  var routeReveal;
   var activeTarget;
   var galleryScroll = 0;
   var siteRoot = new URL("./", window.location.href).pathname;
@@ -693,7 +697,7 @@
     }
   }
 
-  // Local HTML opens a new document. Pass only the source rectangle to that visit.
+  // Local HTML opens a new document, so pass the destination and any artwork bounds.
   function resumeFileFlight() {
     if (!filePreview || !window.name.startsWith(fileFlightPrefix)) { return; }
     var record = window.name.slice(fileFlightPrefix.length);
@@ -701,6 +705,10 @@
     try {
       var flight = JSON.parse(record);
       if (flight.url !== location.href || Date.now() - flight.time > 5000 || reducedMotion.matches) { return; }
+      if (pageFile(location.pathname) !== "index.html") {
+        window.portfolioPixelReveal?.create()?.play();
+      }
+      if (!flight.width) { return; }
       var project = projectFor(new URL(location.href));
       if (!project) { return; }
       var image = document.querySelector(".detail-hero__media img");
@@ -722,44 +730,29 @@
   }
 
   async function runTransition(commit, canCommit, target) {
-    if (reducedMotion.matches || document.visibilityState !== "visible" || !routeLayer.animate) {
+    if (reducedMotion.matches || document.visibilityState !== "visible") {
       commit();
       return;
     }
 
     var pair = artworkPair(target);
-    if (pair && typeof document.startViewTransition === "function") {
-      await transferArtwork(pair, commit, canCommit);
-      return;
-    }
-
-    var rest = { opacity: 1, transform: "translateY(0)" };
-    var handoff = { opacity: 0.14, transform: "translateY(-7px)" };
-    var exit = fadeOutPage();
-    routeAnimation = exit;
-    root.classList.add("route-transition");
+    var reveal = window.portfolioPixelReveal?.create();
+    routeReveal = reveal;
     try {
-      await exit.finished;
-      if (!canCommit()) {
-        if (!reducedMotion.matches) {
-          exit.reverse();
-          await exit.finished;
-        }
-        return;
+      function swapAndReveal() {
+        commit();
+        reveal?.play();
       }
 
-      commit();
-      if (reducedMotion.matches || routeLayer.querySelector("main.home")) { return; }
-      routeAnimation = routeLayer.animate([handoff, rest], {
-        duration: 570, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "backwards", id: "route-enter"
-      });
-      exit.cancel();
-      await routeAnimation.finished;
+      if (pair && typeof document.startViewTransition === "function") {
+        await transferArtwork(pair, swapAndReveal, canCommit);
+      } else {
+        swapAndReveal();
+      }
+      if (canCommit()) { await reveal?.finished; }
     } finally {
-      routeAnimation.cancel();
-      exit.cancel();
-      routeAnimation = null;
-      root.classList.remove("route-transition");
+      reveal?.finish();
+      routeReveal = null;
     }
   }
 
@@ -771,6 +764,7 @@
     if (busy) {
       if (!isPop && !pending && activeTarget === target.href) { return; }
       pending = { url: target.href, options: options };
+      routeReveal?.finish();
       artTransition?.skipTransition();
       routeRequest?.abort();
       return;
@@ -812,12 +806,13 @@
           routeAnimation = null;
           window.portfolioDust?.hold("route", false);
         }, { once: true });
-        if (filePair && !pending && !window.name && !reducedMotion.matches &&
-            pageFile(target.pathname) === "project.html") {
-          window.name = fileFlightPrefix + JSON.stringify({
-            url: target.href, time: Date.now(), x: filePair.rect.x, y: filePair.rect.y,
-            width: filePair.rect.width, height: filePair.rect.height
-          });
+        if (!window.name && !reducedMotion.matches) {
+          var fileVisit = { url: pending?.url || target.href, time: Date.now() };
+          if (filePair && !pending && pageFile(target.pathname) === "project.html") {
+            var rect = filePair.rect;
+            Object.assign(fileVisit, { x: rect.x, y: rect.y, width: rect.width, height: rect.height });
+          }
+          window.name = fileFlightPrefix + JSON.stringify(fileVisit);
         }
         window.location.assign(pending?.url || target.href);
         pending = null;

@@ -81,7 +81,7 @@
           '<figure class="detail-gallery__item' +
           fitClass +
           (personal ? '" data-personal-item>' : '">') +
-          '<a class="artwork-link" href="' + esc(item.src) + '" target="_blank" rel="noopener">' +
+          '<a class="artwork-link" href="' + esc(item.original || item.src) + '" target="_blank" rel="noopener">' +
           '<img src="' +
           esc(item.src) +
           '" alt="' +

@@ -634,6 +634,20 @@ body.nav-open .mobile-menu {
   position: relative;
 }
 
+.page-pixel-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 299;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .page-pixel-reveal { display: none; }
+}
+
 .ambient-dust {
   position: fixed;
   inset: 0;
@@ -1482,6 +1496,15 @@ body.nav-open .mobile-menu {
 }
 
 .project-flight .site-header { view-transition-name: project-header; }
+.project-flight .page-pixel-reveal { view-transition-name: page-pixels; }
+
+.project-flight::view-transition-group(page-pixels) {
+  animation: none;
+  z-index: 0;
+}
+
+.project-flight::view-transition-old(page-pixels) { display: none; }
+.project-flight::view-transition-new(page-pixels) { animation: none; }
 
 .project-flight::view-transition-group(project-art) {
   animation-duration: 1100ms;
@@ -2221,6 +2244,89 @@ body.nav-open .mobile-menu {
 
   .menu-toggle {
     display: inline-flex;
+  }
+
+  .mobile-menu.mobile-menu--staggered {
+    display: block;
+    left: auto;
+    width: min(100%, 440px);
+    height: calc(100svh - var(--nav-h));
+    max-height: none;
+    padding: 0;
+    overflow: clip;
+    border: 0;
+    background: transparent;
+    visibility: hidden;
+    pointer-events: none;
+    animation: none;
+  }
+
+  .mobile-menu--staggered[data-menu-visible] {
+    visibility: visible;
+  }
+
+  body.nav-open .mobile-menu--staggered {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .staggered-menu__layers,
+  .staggered-menu__layers > div,
+  .mobile-menu--staggered .mobile-menu__panel {
+    position: absolute;
+    inset: 0;
+  }
+
+  .staggered-menu__layers {
+    pointer-events: none;
+  }
+
+  .staggered-menu__layers > div:first-child {
+    background: var(--color-accent);
+  }
+
+  .staggered-menu__layers > div:last-child {
+    background: var(--color-secondary);
+  }
+
+  .mobile-menu--staggered .mobile-menu__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(18px, 5vh, 48px) var(--gutter) max(24px, env(safe-area-inset-bottom));
+    background: var(--color-surface);
+    border-inline-start: 1px solid var(--line);
+    z-index: 1;
+  }
+
+  .mobile-menu--staggered nav {
+    width: 100%;
+  }
+
+  .mobile-menu--staggered li {
+    overflow: hidden;
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-menu--staggered .nav-link {
+    padding: 16px 8px;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+  }
+
+  .mobile-menu--staggered .mobile-menu__mail {
+    margin-top: auto;
+    padding-top: 18px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  body.nav-open .menu-toggle__box span {
+    background: var(--color-accent-text);
   }
 
   .brand {

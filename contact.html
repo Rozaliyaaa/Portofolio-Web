@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script src="js/theme-init.js?v=60"></script>
-  <link rel="stylesheet" href="css/site.css?v=59">
+  <link rel="stylesheet" href="css/site.css?v=61">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,16 +38,18 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <nav aria-label="Mobile">
-      <ul>
-        <li><a class="nav-link" href="index.html">Home</a></li>
-        <li><a class="nav-link" href="projects.html">Projects</a></li>
-        <li><a class="nav-link" href="about.html">About</a></li>
-        <li><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="mobile-menu__mail" href="mailto:reyhanram5290@gmail.com">reyhanram5290@gmail.com</a>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <div class="mobile-menu__panel">
+      <nav aria-label="Mobile">
+        <ul>
+          <li><a class="nav-link" href="index.html"><span class="mobile-menu__label">Home</span></a></li>
+          <li><a class="nav-link" href="projects.html"><span class="mobile-menu__label">Projects</span></a></li>
+          <li><a class="nav-link" href="about.html"><span class="mobile-menu__label">About</span></a></li>
+          <li><a class="nav-link" href="contact.html" aria-current="page"><span class="mobile-menu__label">Contact</span></a></li>
+        </ul>
+      </nav>
+      <a class="mobile-menu__mail" href="mailto:reyhanram5290@gmail.com">reyhanram5290@gmail.com</a>
+    </div>
   </div>
 
   <div class="route-content">
@@ -126,14 +128,15 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="js/projects-data.js?v=49" defer></script>
-  <script src="js/project-detail.js?v=49" defer></script>
+  <script src="js/projects-data.js?v=50" defer></script>
+  <script src="js/project-detail.js?v=50" defer></script>
   <script src="js/particles.js?v=31" defer></script>
   <script src="js/loading-state.js" defer></script>
   <script src="js/asset-viewer.js?v=58" defer></script>
-  <script src="js/site.js?v=61" defer></script>
+  <script src="js/pixel-reveal.js?v=1" defer></script>
+  <script src="js/site.js?v=63" defer></script>
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/SplitText.min.js" defer></script>
-  <script src="js/portfolio-motion.js?v=61" defer></script>
+  <script src="js/portfolio-motion.js?v=63" defer></script>
 </body>
 </html>

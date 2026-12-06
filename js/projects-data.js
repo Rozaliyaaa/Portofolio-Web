@@ -37,7 +37,8 @@ window.PORTFOLIO_PROJECTS = [
     role: "3D Artist",
     url: "https://corneliuz.itch.io/we-got-this-bro",
     hero: {
-      src: "assets/images/games/we-got-this-bro/hero.png?v=ac445cca6c",
+      src: "assets/images/games/we-got-this-bro/hero.webp",
+      original: "assets/images/games/we-got-this-bro/hero.png?v=ac445cca6c",
       alt: "We Got This Bro logo on orange between an upside-down builder and an armored character.",
       width: 772,
       height: 500,
@@ -77,7 +78,8 @@ window.PORTFOLIO_PROJECTS = [
     role: "3D Artist & Technical Artist",
     url: "https://nixonnn.itch.io/tide-haul",
     hero: {
-      src: "assets/images/games/tide-haul/portfolio-cover.png",
+      src: "assets/images/games/tide-haul/portfolio-cover.webp",
+      original: "assets/images/games/tide-haul/portfolio-cover.png",
       alt: "Tide Haul title beside a suspension bridge and a boat at night.",
       width: 1482,
       height: 828,
@@ -140,7 +142,8 @@ window.PORTFOLIO_PROJECTS = [
     role: "3D Artist & Technical Artist",
     url: "https://nixonnn.itch.io/ngotok3d",
     hero: {
-      src: "assets/images/games/ngotok-3d/itch-cover.png",
+      src: "assets/images/games/ngotok-3d/itch-cover.webp",
+      original: "assets/images/games/ngotok-3d/itch-cover.png",
       alt: "Ngotok 3D title screen with an otok-otok boat, a collage of boats, and Play and Exit options.",
       width: 1920,
       height: 1080,
@@ -204,7 +207,8 @@ window.PORTFOLIO_PROJECTS = [
     role: "UI/UX Designer & Technical Artist",
     url: "https://nixonnn.itch.io/trackbound",
     hero: {
-      src: "assets/images/games/trail-bound/portfolio-cover.png",
+      src: "assets/images/games/trail-bound/portfolio-cover.webp",
+      original: "assets/images/games/trail-bound/portfolio-cover.png",
       alt: "Track Bound title on cream paper with toy railway tracks and a ticket.",
       width: 1920,
       height: 1080,
@@ -221,35 +225,40 @@ window.PORTFOLIO_PROJECTS = [
     contributions: [],
     work: [
       {
-        src: "assets/projects/trail-bound/contributions/UI/CreatingUIMainMenu.png",
+        src: "assets/projects/trail-bound/contributions/UI/CreatingUIMainMenu.webp",
+        original: "assets/projects/trail-bound/contributions/UI/CreatingUIMainMenu.png",
         alt: "Trackbound main menu interface design.",
         caption: "UI Main menu",
         width: 1918,
         height: 956
       },
       {
-        src: "assets/projects/trail-bound/contributions/UI/UILevelSelection.png",
+        src: "assets/projects/trail-bound/contributions/UI/UILevelSelection.webp",
+        original: "assets/projects/trail-bound/contributions/UI/UILevelSelection.png",
         alt: "Trackbound level selection interface design.",
         caption: "UI Level selection",
         width: 1918,
         height: 955
       },
       {
-        src: "assets/projects/trail-bound/contributions/UI/UIPause.png",
+        src: "assets/projects/trail-bound/contributions/UI/UIPause.webp",
+        original: "assets/projects/trail-bound/contributions/UI/UIPause.png",
         alt: "Trackbound pause menu interface design.",
         caption: "UI Pause menu",
         width: 1919,
         height: 960
       },
       {
-        src: "assets/projects/trail-bound/contributions/UI/UISetting.png",
+        src: "assets/projects/trail-bound/contributions/UI/UISetting.webp",
+        original: "assets/projects/trail-bound/contributions/UI/UISetting.png",
         alt: "Trackbound settings interface design.",
         caption: "UI Settings",
         width: 1903,
         height: 951
       },
       {
-        src: "assets/projects/trail-bound/contributions/UI/UIMissionComplt.png",
+        src: "assets/projects/trail-bound/contributions/UI/UIMissionComplt.webp",
+        original: "assets/projects/trail-bound/contributions/UI/UIMissionComplt.png",
         alt: "Trackbound mission complete interface design.",
         caption: "UIMission complete",
         width: 1900,
